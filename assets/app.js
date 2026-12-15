@@ -3,7 +3,7 @@
 
   // =========================================================================
   // AUTO-SUBMIT FORM CONFIGURATION (Paste your free Web3Forms key below)
-  // Get a free key in 30 seconds at web3forms.com using office@lawstatelegal.com
+  // Get a free key in 30 seconds at web3forms.com using lawstate449@gmail.com
   // When empty, the form falls back smoothly to mailto: for offline preview.
   // =========================================================================
   var WEB3FORMS_ACCESS_KEY = "";
@@ -134,8 +134,8 @@
               } else {
                 status.classList.add("form-status--error");
                 status.textContent = isTh
-                  ? "ส่งไม่สำเร็จ กรุณาโทร 081-833-2422 หรืออีเมล office@lawstatelegal.com"
-                  : "Submission failed. Please call 081-833-2422 or email office@lawstatelegal.com.";
+                  ? "ส่งไม่สำเร็จ กรุณาโทร 081-833-2422 หรืออีเมล lawstate449@gmail.com"
+                  : "Submission failed. Please call 081-833-2422 or email lawstate449@gmail.com.";
               }
             }
             if (data && data.success) form.reset();
@@ -144,8 +144,8 @@
             if (status) {
               status.classList.add("form-status--error");
               status.textContent = isTh
-                ? "ไม่สามารถเชื่อมต่อได้ กรุณาโทร 081-833-2422 หรืออีเมล office@lawstatelegal.com"
-                : "Connection error. Please call 081-833-2422 or email office@lawstatelegal.com.";
+                ? "ไม่สามารถเชื่อมต่อได้ กรุณาโทร 081-833-2422 หรืออีเมล lawstate449@gmail.com"
+                : "Connection error. Please call 081-833-2422 or email lawstate449@gmail.com.";
             }
           })
           .finally(function () {
@@ -164,7 +164,7 @@
           : "Ready! Opening your email client — or call / WhatsApp 081-833-2422 directly.";
         status.hidden = false;
       }
-      window.location.href = "mailto:office@lawstatelegal.com?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:lawstate449@gmail.com?subject=" + subject + "&body=" + body;
     });
   });
 
