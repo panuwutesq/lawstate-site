@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="lsRing" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#050818"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="59" fill="#ffffff" stroke="url(#lsRing)" stroke-width="5"/>
+  <!-- Left Scale (Sky Blue) -->
+  <path d="M64 25 C54 25 46 28 36 28 M36 28 L25 58 M36 28 L47 58 M23 58 C23 66 49 66 49 58 Z" fill="none" stroke="#0ea5e9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 25 C71 38 69 58 58 68 C53 72 47 74 44 77 L64 77" fill="none" stroke="url(#lsRing)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Scale (Deep Navy) -->
+  <path d="M64 25 C74 25 82 28 92 28 M92 28 L81 58 M92 28 L103 58 M79 58 C79 66 105 66 105 58 Z" fill="none" stroke="#050818" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 25 C57 38 59 58 70 68 C75 72 81 74 84 77 L64 77" fill="none" stroke="#050818" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.2" fill="#050818">LAWSTATE</text>
+  <text x="64" y="109" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="8.2" letter-spacing="1" fill="#0369a1">LEGAL &amp; VISA</text>
+</svg>

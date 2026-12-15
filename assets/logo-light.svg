@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120" width="540" height="120">
+  <defs>
+    <linearGradient id="lsRingL" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,4)">
+    <circle cx="56" cy="56" r="52" fill="rgba(255,255,255,0.04)" stroke="url(#lsRingL)" stroke-width="4"/>
+    <path d="M56 22 C47 22 40 25 31 25 M31 25 L21 51 M31 25 L41 51 M19 51 C19 58 43 58 43 51 Z" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 22 C62 33 60 51 50 60 C46 64 41 66 38 68 L56 68" fill="none" stroke="url(#lsRingL)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 22 C65 22 72 25 81 25 M81 25 L71 51 M81 25 L91 51 M69 51 C69 58 93 58 93 51 Z" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 22 C50 33 52 51 62 60 C66 64 71 66 74 68 L56 68" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="56" y="84" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1" fill="#ffffff">LAWSTATE</text>
+    <text x="56" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="7.2" letter-spacing=".8" fill="#7dd3fc">LEGAL &amp; VISA</text>
+  </g>
+  <text x="136" y="54" font-family="'Plus Jakarta Sans',system-ui,-apple-system,sans-serif" font-weight="800" font-size="30" letter-spacing="3" fill="#ffffff">LAWSTATE LEGAL &amp; VISA</text>
+  <text x="138" y="84" font-family="'IBM Plex Sans Thai',system-ui,-apple-system,sans-serif" font-weight="500" font-size="18.5" fill="#cbd5e1">บริษัท ลอว์สเตท ลีเกิล แอนด์ วีซ่า จำกัด</text>
+</svg>
