@@ -1427,3 +1427,415 @@ a { color: inherit; }
   .article-shell, .legal-doc { padding: 24px 18px; }
   .wa-fab { right: 14px; bottom: 14px; padding: 11px 16px; font-size: 13.5px; }
 }
+
+/* =========================================================
+   Lawstate v2: Tier-1 Law Firm Team-First & Low-Scroll UX
+   ========================================================= */
+.hero--compact {
+  padding: 52px 20px 56px;
+}
+.hero--compact .hero__grid {
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+.hero__visual {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.55);
+  aspect-ratio: 4 / 3;
+  background: var(--navy-2);
+}
+.hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hero__visual-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 22px 18px;
+  background: linear-gradient(180deg, rgba(5, 8, 24, 0) 0%, rgba(5, 8, 24, 0.88) 100%);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+.hero__visual-caption strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #7dd3fc;
+  margin-bottom: 2px;
+}
+
+/* Segmented Tabs (Team 5 vs 3 & Practice 4-Tab Explorer) */
+.segmented-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.segmented-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  background: #e9eff7;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.segmented-tabs::-webkit-scrollbar { display: none; }
+.segmented-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.segmented-tab:hover { color: var(--navy); }
+.segmented-tab.is-active {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 6px 18px -6px rgba(5, 8, 24, 0.4);
+}
+.team-panel[hidden],
+.practice-panel[hidden] { display: none; }
+
+/* Upgraded Attorney & Specialist Badges */
+.team-card__character {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+.team-card__litigation {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #034da3;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.team-card__supervision {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #64748b;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+.swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+/* Compact Editorial Studio Strip (3-up desktop, snap-scroll mobile) */
+.editorial-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.editorial-strip__item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  background: var(--navy);
+  box-shadow: var(--shadow);
+}
+.editorial-strip__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform .4s ease;
+}
+.editorial-strip__item:hover img { transform: scale(1.03); }
+.editorial-strip__cap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, rgba(5, 8, 24, 0.04) 45%, rgba(5, 8, 24, 0.86) 100%);
+  color: var(--white);
+}
+.editorial-strip__tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 3px;
+}
+.editorial-strip__title {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* 4-Tab Practice Area Explorer */
+.practice-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  animation: panelFade .22s ease;
+}
+.practice-panel__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+.practice-panel__kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--sky);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.practice-panel__title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.practice-panel__desc {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.practice-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+}
+.practice-checklist li {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-left: 22px;
+  position: relative;
+}
+.practice-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 800;
+}
+.practice-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.practice-side {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+.practice-side__label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 8px;
+}
+.practice-side__title {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.practice-side__text {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.practice-side__laws {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  padding-top: 12px;
+  border-top: 1px solid #cbd5e1;
+}
+
+/* Compact Dark-Glass Insights & Infographics Teaser Band */
+.insights-teaser {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(125, 211, 252, 0.32);
+  border-radius: 24px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.insights-teaser__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.insights-teaser__chip {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+.insights-teaser__cta-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.insights-teaser__cta-note {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+/* Compact Coverage Strip inside Contact Section */
+.coverage-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+/* Sticky Minimalist Mobile Action Bar (< 768px) */
+.mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .hero--compact .hero__grid,
+  .practice-panel__grid,
+  .insights-teaser {
+    grid-template-columns: 1fr;
+  }
+  .practice-checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero--compact { padding: 34px 16px 36px; }
+  .hero__visual { aspect-ratio: 16 / 10; }
+  .swipe-hint { display: block; }
+  .team-grid--5,
+  .team-grid--3,
+  .editorial-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .team-grid--5 .team-card,
+  .team-grid--3 .team-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .editorial-strip__item {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .practice-panel { padding: 22px 18px; }
+  .insights-teaser { padding: 24px 18px; }
+  .wa-fab { display: none; }
+  .footer { padding-bottom: 84px; }
+  .mobile-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(5, 8, 24, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mobile-action-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .mobile-action-bar__call { background: rgba(255, 255, 255, 0.12); }
+  .mobile-action-bar__wa { background: var(--green); }
+  .mobile-action-bar__consult { background: var(--blue); }
+}

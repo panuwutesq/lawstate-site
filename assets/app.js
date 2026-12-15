@@ -255,37 +255,48 @@
     infoObs.observe(infoSection);
   }
 
-  // 8. Interactive 4-Stage Legal Journey Stepper (Click + Keyboard Arrows)
-  var journeyTabs = Array.prototype.slice.call(document.querySelectorAll("[data-journey-tab]"));
-  var journeyPanels = document.querySelectorAll("[data-journey-panel]");
-  if (journeyTabs.length && journeyPanels.length) {
-    function activateTab(tab) {
-      var step = tab.getAttribute("data-journey-tab");
-      journeyTabs.forEach(function (t) {
+  // 8. Reusable Accessible Tab Controller (Journey Stepper, Team 5 vs 3, Practice 4-Tab Explorer)
+  function initTabGroup(tabAttr, panelAttr) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[" + tabAttr + "]"));
+    var panels = document.querySelectorAll("[" + panelAttr + "]");
+    if (!tabs.length || !panels.length) return;
+    function activate(tab) {
+      var target = tab.getAttribute(tabAttr);
+      tabs.forEach(function (t) {
         var active = t === tab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
         t.setAttribute("tabindex", active ? "0" : "-1");
       });
-      journeyPanels.forEach(function (p) {
-        p.hidden = p.getAttribute("data-journey-panel") !== step;
+      panels.forEach(function (p) {
+        var hide = p.getAttribute(panelAttr) !== target;
+        p.hidden = hide;
+        if (!hide) {
+          p.querySelectorAll("[data-reveal]").forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
       });
     }
-    journeyTabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () { activateTab(tab); });
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { activate(tab); });
       tab.addEventListener("keydown", function (e) {
         if (e.key === "ArrowRight" || e.key === "ArrowDown") {
           e.preventDefault();
-          var next = journeyTabs[(index + 1) % journeyTabs.length];
-          activateTab(next);
+          var next = tabs[(index + 1) % tabs.length];
+          activate(next);
           next.focus();
         } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
           e.preventDefault();
-          var prev = journeyTabs[(index - 1 + journeyTabs.length) % journeyTabs.length];
-          activateTab(prev);
+          var prev = tabs[(index - 1 + tabs.length) % tabs.length];
+          activate(prev);
           prev.focus();
         }
       });
     });
   }
+
+  initTabGroup("data-journey-tab", "data-journey-panel");
+  initTabGroup("data-team-tab", "data-team-panel");
+  initTabGroup("data-practice-tab", "data-practice-panel");
 })();
