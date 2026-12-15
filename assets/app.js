@@ -8,34 +8,100 @@
   // =========================================================================
   var WEB3FORMS_ACCESS_KEY = "";
 
-  // 1. Mobile navigation toggle
+  // 1. Mobile navigation toggle (with Escape & outside-click close)
   var menuBtn = document.getElementById("menuBtn");
   var siteNav = document.getElementById("siteNav");
   if (menuBtn && siteNav) {
+    function closeNav() {
+      siteNav.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
     menuBtn.addEventListener("click", function () {
       var open = siteNav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", String(open));
     });
     siteNav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        siteNav.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && siteNav.classList.contains("is-open")) {
+        closeNav();
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (siteNav.classList.contains("is-open") && !siteNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeNav();
+      }
     });
   }
 
-  // 2. Bilingual consultation form handler (Auto-API with mailto fallback)
+  // 2. Sticky header elevation + Top Scroll Progress Bar
+  var headerEl = document.querySelector(".header");
+  var progressBar = document.querySelector(".scroll-progress__bar");
+  function handleScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (headerEl) {
+      headerEl.classList.toggle("is-scrolled", scrollTop > 16);
+    }
+    if (progressBar) {
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+    }
+  }
+  if (headerEl || progressBar) {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+  }
+
+  // 3. Active Navigation Highlight on Scroll
+  var navLinks = document.querySelectorAll('.nav__link[href^="#"]');
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var sectionMap = [];
+    navLinks.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec) sectionMap.push({ sec: sec, link: link });
+    });
+    if (sectionMap.length) {
+      var navObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            sectionMap.forEach(function (item) {
+              item.link.classList.toggle("is-active", item.sec === entry.target);
+            });
+          }
+        });
+      }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+      sectionMap.forEach(function (item) { navObs.observe(item.sec); });
+    }
+  }
+
+  // 4. Bilingual consultation form handler (Validation + Auto-API with mailto fallback)
   document.querySelectorAll("form[data-consult-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = (form.querySelector('[name="name"]') || {}).value || "";
-      var phone = (form.querySelector('[name="phone"]') || {}).value || "";
-      var email = (form.querySelector('[name="email"]') || {}).value || "";
+      var name = ((form.querySelector('[name="name"]') || {}).value || "").trim();
+      var phone = ((form.querySelector('[name="phone"]') || {}).value || "").trim();
+      var email = ((form.querySelector('[name="email"]') || {}).value || "").trim();
       var service = (form.querySelector('[name="service"]') || {}).value || "";
-      var notes = (form.querySelector('[name="notes"]') || {}).value || "";
+      var notes = ((form.querySelector('[name="notes"]') || {}).value || "").trim();
       var status = form.querySelector(".form-status");
       var submitBtn = form.querySelector('button[type="submit"]');
       var isTh = document.documentElement.lang === "th";
+
+      if (!name || !phone || !email) {
+        if (status) {
+          status.classList.add("form-status--error");
+          status.textContent = isTh
+            ? "กรุณากรอกชื่อ เบอร์โทรศัพท์ และอีเมลให้ครบถ้วน"
+            : "Please fill in your name, phone number, and email address.";
+          status.hidden = false;
+        }
+        return;
+      }
+      if (status) status.classList.remove("form-status--error");
 
       if (WEB3FORMS_ACCESS_KEY && window.fetch) {
         if (submitBtn) submitBtn.disabled = true;
@@ -60,18 +126,23 @@
           .then(function (res) { return res.json(); })
           .then(function (data) {
             if (status) {
-              status.textContent = data && data.success
-                ? (isTh
-                    ? "ส่งข้อมูลเรียบร้อยแล้ว! ทีมทนายความจะติดต่อกลับในเวลาทำการ หรือโทรสายตรง 081-833-2422"
-                    : "Inquiry received! Our legal team will reply during office hours, or call 081-833-2422 directly.")
-                : (isTh
-                    ? "ส่งไม่สำเร็จ กรุณาโทร 081-833-2422 หรืออีเมล office@lawstatelegal.com"
-                    : "Submission failed. Please call 081-833-2422 or email office@lawstatelegal.com.");
+              if (data && data.success) {
+                status.classList.remove("form-status--error");
+                status.textContent = isTh
+                  ? "ส่งข้อมูลเรียบร้อยแล้ว! ทีมทนายความจะติดต่อกลับในเวลาทำการ หรือโทรสายตรง 081-833-2422"
+                  : "Inquiry received! Our legal team will reply during office hours, or call 081-833-2422 directly.";
+              } else {
+                status.classList.add("form-status--error");
+                status.textContent = isTh
+                  ? "ส่งไม่สำเร็จ กรุณาโทร 081-833-2422 หรืออีเมล office@lawstatelegal.com"
+                  : "Submission failed. Please call 081-833-2422 or email office@lawstatelegal.com.";
+              }
             }
             if (data && data.success) form.reset();
           })
           .catch(function () {
             if (status) {
+              status.classList.add("form-status--error");
               status.textContent = isTh
                 ? "ไม่สามารถเชื่อมต่อได้ กรุณาโทร 081-833-2422 หรืออีเมล office@lawstatelegal.com"
                 : "Connection error. Please call 081-833-2422 or email office@lawstatelegal.com.";
@@ -97,15 +168,18 @@
     });
   });
 
-  // 3. Legal Insights Category Filter
+  // 5. Legal Insights Category Filter
   var filterBtns = document.querySelectorAll("[data-insight-filter]");
   var insightCards = document.querySelectorAll("[data-insight-cat]");
   if (filterBtns.length && insightCards.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var cat = btn.getAttribute("data-insight-filter");
-        filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
-        btn.classList.add("is-active");
+        filterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
         insightCards.forEach(function (card) {
           var match = cat === "all" || card.getAttribute("data-insight-cat") === cat;
           card.hidden = !match;
@@ -114,18 +188,7 @@
     });
   }
 
-  // 4. Apple-Style Top Scroll Progress Bar
-  var progressBar = document.querySelector(".scroll-progress__bar");
-  if (progressBar) {
-    window.addEventListener("scroll", function () {
-      var scrollTop = window.scrollY || document.documentElement.scrollTop;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      progressBar.style.width = pct.toFixed(1) + "%";
-    }, { passive: true });
-  }
-
-  // 5. Scroll-Reveal Choreography + Staggered Cards
+  // 6. Scroll-Reveal Choreography + Staggered Cards
   var revealTargets = document.querySelectorAll(
     ".section__head, .pillar, .engagement-card, .sector-card, .editorial-tile, .team-card, .insight-card, .region-card, .info-card, .journey-card, .step"
   );
@@ -135,7 +198,7 @@
       var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
       var idx = siblings.indexOf(el);
       if (idx > 0 && idx < 6) {
-        el.style.setProperty("--reveal-delay", (idx * 75) + "ms");
+        el.style.setProperty("--reveal-delay", (idx * 70) + "ms");
       }
     });
 
@@ -146,12 +209,12 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
 
     revealTargets.forEach(function (el) { revealObs.observe(el); });
   }
 
-  // 6. Animated Thai Law Infographics (SVG Donut Ring + Counters + Progress Bars)
+  // 7. Animated Thai Law Infographics (SVG Donut Ring + Counters + Progress Bars)
   var infoSection = document.getElementById("infographic");
   if (infoSection && "IntersectionObserver" in window) {
     var infoTriggered = false;
@@ -188,24 +251,40 @@
           });
         }
       });
-    }, { threshold: 0.22 });
+    }, { threshold: 0.2 });
     infoObs.observe(infoSection);
   }
 
-  // 7. Interactive 4-Stage Legal Journey Stepper
-  var journeyTabs = document.querySelectorAll("[data-journey-tab]");
+  // 8. Interactive 4-Stage Legal Journey Stepper (Click + Keyboard Arrows)
+  var journeyTabs = Array.prototype.slice.call(document.querySelectorAll("[data-journey-tab]"));
   var journeyPanels = document.querySelectorAll("[data-journey-panel]");
   if (journeyTabs.length && journeyPanels.length) {
-    journeyTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var step = tab.getAttribute("data-journey-tab");
-        journeyTabs.forEach(function (t) {
-          t.classList.toggle("is-active", t === tab);
-          t.setAttribute("aria-selected", String(t === tab));
-        });
-        journeyPanels.forEach(function (p) {
-          p.hidden = p.getAttribute("data-journey-panel") !== step;
-        });
+    function activateTab(tab) {
+      var step = tab.getAttribute("data-journey-tab");
+      journeyTabs.forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+        t.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      journeyPanels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-journey-panel") !== step;
+      });
+    }
+    journeyTabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { activateTab(tab); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          var next = journeyTabs[(index + 1) % journeyTabs.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          var prev = journeyTabs[(index - 1 + journeyTabs.length) % journeyTabs.length];
+          activateTab(prev);
+          prev.focus();
+        }
       });
     });
   }
