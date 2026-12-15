@@ -944,8 +944,9 @@ a { color: inherit; }
   padding: 18px 22px;
   margin: 24px 0;
 }
-.statute-box strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: 14.5px; }
+.statute-box > strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: 14.5px; }
 .statute-box p { margin: 0; font-size: 14px; color: #334155; line-height: 1.7; }
+.statute-box p strong { color: var(--navy); }
 .table-wrap {
   width: 100%;
   overflow-x: auto;
